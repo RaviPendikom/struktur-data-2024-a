@@ -1,0 +1,21 @@
+{
+  "name": "chemistry-website",
+  "version": "1.0.0",
+  "description": "A website for chemistry materials and interactive games.",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "live-server src"
+  },
+  "keywords": [
+    "chemistry",
+    "education",
+    "interactive",
+    "game"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}

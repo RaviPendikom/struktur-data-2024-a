@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Game Kimia: Tebak Simbol Unsur</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f8ff;
+        text-align: center;
+      }
+      .container {
+        margin: 50px auto;
+        max-width: 400px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #ccc;
+      }
+      .question {
+        font-size: 1.2em;
+        margin-bottom: 20px;
+      }
+      .answer {
+        margin: 10px 0;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 1em;
+        margin-top: 20px;
+      }
+      .score {
+        margin-top: 20px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Game Kimia: Tebak Simbol Unsur</h2>
+      <div class="question" id="question"></div>
+      <div id="answers"></div>
+      <button id="nextBtn" style="display: none">Soal Berikutnya</button>
+      <div class="score" id="score"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          q: "Apa simbol kimia untuk Natrium?",
+          a: ["Na", "N", "S", "Ni"],
+          correct: 0,
+        },
+        {
+          q: "Apa simbol kimia untuk Oksigen?",
+          a: ["O", "Ox", "Og", "Om"],
+          correct: 0,
+        },
+        {
+          q: "Apa simbol kimia untuk Besi?",
+          a: ["Fe", "B", "Bi", "Be"],
+          correct: 0,
+        },
+        {
+          q: "Apa simbol kimia untuk Emas?",
+          a: ["Au", "Ag", "Am", "Em"],
+          correct: 0,
+        },
+        {
+          q: "Apa simbol kimia untuk Karbon?",
+          a: ["C", "Ca", "Cb", "K"],
+          correct: 0,
+        },
+      ];
+      let current = 0,
+        score = 0;
+
+      function showQuestion() {
+        document.getElementById("question").textContent = questions[current].q;
+        const answersDiv = document.getElementById("answers");
+        answersDiv.innerHTML = "";
+        questions[current].a.forEach((ans, i) => {
+          const btn = document.createElement("button");
+          btn.textContent = ans;
+          btn.className = "answer";
+          btn.onclick = () => checkAnswer(i);
+          answersDiv.appendChild(btn);
+        });
+        document.getElementById("nextBtn").style.display = "none";
+      }
+
+      function checkAnswer(i) {
+        const correct = questions[current].correct;
+        if (i === correct) {
+          score++;
+          alert("Benar!");
+        } else {
+          alert("Salah! Jawaban yang benar: " + questions[current].a[correct]);
+        }
+        document.getElementById(
+          "score"
+        ).textContent = `Skor: ${score} / ${questions.length}`;
+        Array.from(document.getElementsByClassName("answer")).forEach(
+          (btn) => (btn.disabled = true)
+        );
+        document.getElementById("nextBtn").style.display = "inline-block";
+      }
+
+      document.getElementById("nextBtn").onclick = () => {
+        current++;
+        if (current < questions.length) {
+          showQuestion();
+        } else {
+          document.getElementById("question").textContent =
+            "Permainan selesai!";
+          document.getElementById("answers").innerHTML = "";
+          document.getElementById("nextBtn").style.display = "none";
+          document.getElementById(
+            "score"
+          ).textContent = `Skor akhir: ${score} / ${questions.length}`;
+        }
+      };
+
+      showQuestion();
+    </script>
+  </body>
+</html>
